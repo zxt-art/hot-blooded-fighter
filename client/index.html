@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>热血格斗 Online</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- 标题画面 -->
+  <div id="title-screen" class="screen active">
+    <div class="title-bg">
+      <h1 class="game-title">🔥 热血格斗 🔥</h1>
+      <p class="subtitle">联网对战版</p>
+      <div class="title-buttons">
+        <button id="btn-play" class="btn-big btn-red">开始对战</button>
+        <button id="btn-howto" class="btn-small btn-gray">操作说明</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 角色选择 -->
+  <div id="select-screen" class="screen">
+    <h2>选择你的斗士</h2>
+    <div class="char-grid" id="char-grid"></div>
+    <div class="char-custom">
+      <input type="text" id="char-name" placeholder="输入名字" maxlength="6">
+      <p class="hint">不同名字会生成不同属性哦！</p>
+    </div>
+    <div class="char-stats" id="char-stats"></div>
+    <button id="btn-fight" class="btn-big btn-red">联网匹配!</button>
+    <button id="btn-back" class="btn-small btn-gray">返回</button>
+  </div>
+
+  <!-- 匹配等待 -->
+  <div id="match-screen" class="screen">
+    <h2>正在寻找对手...</h2>
+    <div class="spinner"></div>
+    <p id="match-status">等待中...</p>
+    <button id="btn-cancel" class="btn-small btn-gray">取消</button>
+  </div>
+
+  <!-- 战斗画面 -->
+  <div id="battle-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud">
+      <div class="hud-player" id="hud-p1">
+        <span class="hud-name" id="hud-name-p1">P1</span>
+        <div class="hp-bar-bg"><div class="hp-bar-fill" id="hp-p1"></div></div>
+        <span class="hp-text" id="hp-text-p1">100</span>
+      </div>
+      <div class="hud-vs">VS</div>
+      <div class="hud-player" id="hud-p2">
+        <span class="hud-name" id="hud-name-p2">P2</span>
+        <div class="hp-bar-bg"><div class="hp-bar-fill" id="hp-p2"></div></div>
+        <span class="hp-text" id="hp-text-p2">100</span>
+      </div>
+    </div>
+    <div id="round-announce"></div>
+
+    <!-- 移动端触控 -->
+    <div id="touch-controls">
+      <div id="dpad">
+        <button class="dpad-btn" data-dir="up">▲</button>
+        <button class="dpad-btn" data-dir="left">◀</button>
+        <button class="dpad-btn" data-dir="down">▼</button>
+        <button class="dpad-btn" data-dir="right">▶</button>
+      </div>
+      <div id="action-btns">
+        <button class="act-btn btn-punch" id="btn-punch">拳</button>
+        <button class="act-btn btn-kick" id="btn-kick">脚</button>
+        <button class="act-btn btn-special" id="btn-special">必杀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 操作说明弹窗 -->
+  <div id="howto-modal" class="modal">
+    <div class="modal-content">
+      <h2>操作说明</h2>
+      <div class="howto-grid">
+        <div class="howto-col">
+          <h3>🖥️ 键盘 (PC)</h3>
+          <p>W/A/S/D - 移动/跳跃/蹲下</p>
+          <p>J - 拳击</p>
+          <p>K - 踢腿</p>
+          <p>L - 必杀技</p>
+          <p>方向+必杀 = 不同招式</p>
+        </div>
+        <div class="howto-col">
+          <h3>📱 触控 (手机)</h3>
+          <p>左侧方向键 - 移动</p>
+          <p>拳/脚按钮 - 攻击</p>
+          <p>必杀按钮 - 必杀技</p>
+          <p>方向+必杀 = 不同招式</p>
+        </div>
+      </div>
+      <button id="btn-close-howto" class="btn-big btn-red">知道了!</button>
+    </div>
+  </div>
+
+  <!-- 结果画面 -->
+  <div id="result-overlay" class="overlay">
+    <div class="result-box">
+      <h2 id="result-text">YOU WIN!</h2>
+      <button id="btn-rematch" class="btn-big btn-red">再来一局</button>
+      <button id="btn-quit" class="btn-small btn-gray">返回主菜单</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js")</script></body>
+</html>
+

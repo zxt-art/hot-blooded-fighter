@@ -1,0 +1,12 @@
+﻿{
+  "name": "hot-blooded-fighter",
+  "version": "1.0.0",
+  "description": "热血格斗 - 联网对战版",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}
